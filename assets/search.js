@@ -10,7 +10,6 @@
 
   const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const tone = (n) => (n < 50 ? "bad" : n < 72 ? "mid" : "ok");
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function load() {
     if (!loading) {
@@ -47,18 +46,34 @@
     active = -1;
     input.setAttribute("aria-expanded", items.length ? "true" : "false");
     if (!items.length) {
-      list.innerHTML = "";
+      list.replaceChildren();
       hint.textContent = `Tidak ada cafe bernama "${q}". Coba nama yang lebih singkat, atau chat WhatsApp kalau cafe Anda belum terdaftar.`;
       return;
     }
     hint.textContent = total > items.length ? `${items.length} dari ${total} hasil. Persempit dengan nama kecamatan.` : `${total} hasil.`;
-    list.innerHTML = items
-      .map(
-        (c, i) => `<li role="presentation"><a class="res" role="option" id="opt-${i}" href="audit/${c.id}/">
-          <span><b>${esc(c.nama)}</b><small>${esc(c.kec)}, ${esc(c.kota)} · ★ ${Number(c.rating).toFixed(1)} · ${c.ulasan.toLocaleString("id-ID")} ulasan</small></span>
-          <span class="badge ${tone(c.skor)}">${c.skor}/100</span></a></li>`,
-      )
-      .join("");
+    const frag = document.createDocumentFragment();
+    items.forEach((c, i) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "presentation");
+      const a = document.createElement("a");
+      a.className = "res";
+      a.setAttribute("role", "option");
+      a.id = `opt-${i}`;
+      a.href = `audit/${c.id}/`;
+      const info = document.createElement("span");
+      const b = document.createElement("b");
+      b.textContent = c.nama;
+      const small = document.createElement("small");
+      small.textContent = `${c.kec}, ${c.kota} · ★ ${Number(c.rating).toFixed(1)} · ${c.ulasan.toLocaleString("id-ID")} ulasan`;
+      info.append(b, small);
+      const badge = document.createElement("span");
+      badge.className = `badge ${tone(c.skor)}`;
+      badge.textContent = `${c.skor}/100`;
+      a.append(info, badge);
+      li.append(a);
+      frag.append(li);
+    });
+    list.replaceChildren(frag);
   }
 
   function setActive(n) {
@@ -75,7 +90,7 @@
     clearTimeout(timer);
     const q = input.value.trim();
     if (q.length < 2) {
-      list.innerHTML = "";
+      list.replaceChildren();
       input.setAttribute("aria-expanded", "false");
       hint.textContent = "Ketik minimal 2 huruf nama cafe atau kecamatan.";
       return;
