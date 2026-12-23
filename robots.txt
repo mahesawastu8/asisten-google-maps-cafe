@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /audit/
+Sitemap: https://mahesawastu8.github.io/asisten-google-maps-cafe/sitemap.xml

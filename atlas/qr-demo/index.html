@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Review &amp; Menu Digital — Atlas Cafe Malang</title>
+  <meta name="theme-color" content="#181411" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181411'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23FCD9B6'%3E%E2%98%85%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --subtle: #F4F0EA;
+      --ink: #181411;
+      --ink2: #524A42;
+      --ink3: #6B635B;
+      --border: #E8E1D7;
+      --accent: #B84A24;
+      --accent-hover: #9C3C1B;
+      --sage: #16654B;
+      --sage-soft: #E9F6F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 14px 40px;
+    }
+    .shell { max-width: 460px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 18px rgba(24,20,17,0.06);
+    }
+    .hero-img {
+      width: 100%; height: 175px; object-fit: cover; display: block;
+      background: linear-gradient(135deg, #27201B 0%, #4A3528 100%);
+    }
+    .hero-fallback {
+      width: 100%; height: 120px;
+      background: linear-gradient(135deg, #181411 0%, #3E2A1E 100%);
+      color: #FAF8F5; display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .hero-body { padding: 16px 18px; }
+    .meta-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink2); margin-bottom: 6px;
+    }
+    .star-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      background: #FEF7E8; color: #9A610C; font-weight: 800;
+    }
+    .kec-pill {
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--subtle); color: var(--ink2); font-weight: 600;
+    }
+    h1 { font-size: 21px; line-height: 1.25; font-weight: 800; margin-bottom: 5px; }
+    .addr { font-size: 12.5px; color: var(--ink3); line-height: 1.45; }
+
+    .review-card {
+      background: #181411;
+      color: #FAF8F5;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(24,20,17,0.16);
+    }
+    .review-kicker {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #FCD9B6; font-weight: 700; margin-bottom: 5px;
+    }
+    .review-card h2 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .review-card p { font-size: 13px; opacity: 0.86; line-height: 1.45; margin-bottom: 14px; }
+    .review-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 16px; border-radius: 12px;
+      background: var(--accent); color: #FFFFFF;
+      font-size: 14.5px; font-weight: 800; text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .review-cta:hover { background: var(--accent-hover); }
+    .review-sub { font-size: 11.5px; opacity: 0.72; text-align: center; margin-top: 8px; }
+
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 11px 8px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .q-btn.wa { background: var(--sage-soft); border-color: #C4E7D8; color: var(--sage); }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .menu-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .menu-head h3 { font-size: 15.5px; font-weight: 800; }
+    .menu-badge {
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--subtle); color: var(--ink2); font-size: 12px; font-weight: 700;
+    }
+    .menu-search {
+      width: 100%; height: 38px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--subtle);
+      font-family: inherit; font-size: 13px; color: var(--ink); margin-bottom: 10px;
+    }
+    .menu-search:focus { outline: none; border-color: var(--ink); background: #FFF; }
+    .cat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; }
+    .cat-chip {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink2); font-size: 12px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; font-family: inherit;
+    }
+    .cat-chip.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .m-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 9px 0; border-bottom: 1px solid #F1EBE2;
+    }
+    .m-row:last-child { border-bottom: none; }
+    .m-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .m-cat { font-size: 11.5px; color: var(--ink3); margin-top: 2px; }
+    .m-price { font-size: 13.5px; font-weight: 800; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .foot-note { text-align: center; font-size: 11.5px; color: var(--ink3); margin-top: 8px; }
+    .tent-mode { display: none; }
+    body.show-tent .shell { display: none; }
+    body.show-tent .tent-mode { display: block; max-width: 420px; margin: 0 auto; }
+    .tent-card {
+      background: #FFFFFF; border: 2px solid #181411; border-radius: 22px;
+      padding: 28px 24px; text-align: center;
+      box-shadow: 0 12px 32px rgba(24,20,17,0.12);
+    }
+    .tent-kicker {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: #FDF2EC; color: var(--accent); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .tent-qr-wrap {
+      display: inline-block; padding: 14px; border-radius: 16px;
+      background: #FAF8F5; border: 1.5px solid var(--border); margin: 16px 0;
+    }
+    .tent-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
+      font-size: 11.5px; color: var(--ink2);
+    }
+    .tent-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+    .tent-btn {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #FFF; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+    .tent-btn.pri { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    @media print {
+      body { background: #FFF; padding: 0; }
+      .tent-bar { display: none; }
+      .tent-card { box-shadow: none; width: 105mm; min-height: 148mm; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appRoot">
+    <div style="text-align:center;padding:48px 16px;color:#6B635B;font-size:13.5px;">Memuat halaman QR Review &amp; Menu Digital...</div>
+  </div>
+
+  <div class="tent-mode" id="tentRoot"></div>
+
+  <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  <script>
+  (() => {
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const params = new URLSearchParams(location.search);
+    const cafeId = Number(params.get('id') || 363);
+    const wantTent = params.get('tent') === '1';
+
+    function expandPh(s) {
+      if (!s) return '';
+      let u = s.startsWith('~g/') ? ('https://lh3.googleusercontent.com/' + s.slice(3)) : s;
+      if (u.endsWith('~8')) u = u.slice(0, -2) + '=w800-h600-k-no';
+      return u;
+    }
+
+    async function init() {
+      const [boot, menusAll, pidsAll] = await Promise.all([
+        fetch('../data/bootstrap.json').then((r) => r.json()),
+        fetch('../data/menus.json').then((r) => r.json()).catch(() => ({})),
+        fetch('../data/place_ids.json').then((r) => r.json()).catch(() => ({})),
+      ]);
+      const dict = boot.dict || {};
+      const raw = (boot.cafes || []).find((x) => Number(x.id) === cafeId) || (boot.cafes || [])[0];
+      if (!raw) return;
+
+      const name = raw.n || 'Cafe Malang';
+      const kec = (dict.k && dict.k[raw.k]) || '';
+      const addr = raw.a || '';
+      const photo = expandPh(raw.ph || '');
+      const rating = raw.r != null ? Number(raw.r).toFixed(1) : '-';
+      const revs = Number(raw.v || 0);
+      const wa = raw.wa ? (String(raw.wa).startsWith('http') ? raw.wa : 'https://wa.me/' + raw.wa) : '';
+      const hours = raw.hr || '';
+      const menus = menusAll[String(raw.id)] || [];
+      const placeId = pidsAll[String(raw.id)] || '';
+      const reviewUrl = placeId
+        ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+        : (raw.gm || `https://www.google.com/maps/search/?api=1&query=${raw.la},${raw.lo}`);
+      const mapsUrl = placeId
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${encodeURIComponent(placeId)}`
+        : (raw.gm || `https://www.google.com/maps/search/?api=1&query=${raw.la},${raw.lo}`);
+      const pageUrl = `${location.origin}${location.pathname}?id=${raw.id}`;
+
+      document.title = `${name} — QR Review & Menu Digital`;
+
+      const inits = name.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'CF';
+      const cats = ['Semua', ...Array.from(new Set(menus.map((m) => m.cat).filter(Boolean)))];
+      let activeCat = 'Semua';
+
+      document.getElementById('appRoot').innerHTML = `
+        <section class="hero">
+          ${photo
+            ? `<img class="hero-img" src="${esc(photo)}" alt="${esc(name)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=hero-fallback>${esc(inits)}</div>'" />`
+            : `<div class="hero-fallback">${esc(inits)}</div>`}
+          <div class="hero-body">
+            <div class="meta-row">
+              <span class="star-pill">★ ${rating} (${revs.toLocaleString('id-ID')} ulasan)</span>
+              <span class="kec-pill">${esc(kec)}</span>
+            </div>
+            <h1>${esc(name)}</h1>
+            <div class="addr">${esc(addr)}${hours ? ` · ${esc(hours)}` : ''}</div>
+          </div>
+        </section>
+
+        <section class="review-card">
+          <div class="review-kicker">Sistem QR Review 1-Klik</div>
+          <h2>Puas dengan kopi &amp; suasana kami?</h2>
+          <p>Bantu <strong>${esc(name)}</strong> terus berkembang dengan ulasan singkat 10 detik langsung di Google Maps:</p>
+          <a class="review-cta" href="${esc(reviewUrl)}" target="_blank" rel="noopener noreferrer">★ Tulis Ulasan di Google Maps Sekarang</a>
+          <div class="review-sub">Langsung membuka formulir bintang Google Maps tanpa perlu mencari manual</div>
+        </section>
+
+        <section class="quick-grid">
+          ${wa
+            ? `<a class="q-btn wa" href="${esc(wa)}" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a>`
+            : `<a class="q-btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer"><span>Profil Maps</span></a>`}
+          <a class="q-btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer"><span>Buka Rute</span></a>
+          <button class="q-btn" id="btnOpenTent" type="button"><span>QR Meja (A6)</span></button>
+        </section>
+
+        <section class="menu-card">
+          <div class="menu-head">
+            <h3>Daftar Menu &amp; Harga</h3>
+            <span class="menu-badge">${menus.length} item</span>
+          </div>
+          ${menus.length ? `
+            <input class="menu-search" id="menuSearch" type="search" placeholder="Cari kopi, non-kopi, makanan..." />
+            ${cats.length > 2 ? `<div class="cat-bar" id="catBar">${cats.map((c) => `<button class="cat-chip ${c === 'Semua' ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>` : ''}
+            <div id="menuRows"></div>
+          ` : `<p class="addr">Menu andalan: ${esc(raw.mn || 'Siap diinput lengkap dari buku menu fisik cafe Anda.')}</p>`}
+        </section>
+
+        <div class="foot-note">Halaman Mini QR Review &amp; Menu Digital · ${esc(name)}</div>
+      `;
+
+      function renderMenus() {
+        const box = document.getElementById('menuRows');
+        if (!box) return;
+        const q = (document.getElementById('menuSearch')?.value || '').trim().toLowerCase();
+        const flt = menus.filter((m) => (activeCat === 'Semua' || m.cat === activeCat) && (!q || `${m.name} ${m.cat || ''}`.toLowerCase().includes(q)));
+        box.innerHTML = flt.length
+          ? flt.map((m) => `<div class="m-row"><div><div class="m-name">${esc(m.name)}</div>${m.cat ? `<div class="m-cat">${esc(m.cat)}</div>` : ''}</div><div class="m-price">${Number(m.price || 0) > 0 ? 'Rp ' + Number(m.price).toLocaleString('id-ID') : 'Lihat kasir'}</div></div>`).join('')
+          : '<div class="addr" style="padding:12px 0;text-align:center;">Menu tidak ditemukan.</div>';
+      }
+      renderMenus();
+      document.getElementById('menuSearch')?.addEventListener('input', renderMenus);
+      document.getElementById('catBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+        renderMenus();
+      });
+
+      // Printable A6 Table Tent / Kasir Sticker QR
+      document.getElementById('tentRoot').innerHTML = `
+        <div class="tent-bar">
+          <button class="tent-btn" id="btnBackDemo" type="button">← Kembali ke Halaman HP</button>
+          <button class="tent-btn pri" onclick="window.print()" type="button">Cetak / Simpan PDF (A6)</button>
+        </div>
+        <div class="tent-card">
+          <div class="tent-kicker">Scan Menu &amp; Ulasan</div>
+          <h1 style="font-size:23px;margin-bottom:4px;">${esc(name)}</h1>
+          <div style="font-size:13px;color:#524A42;">Buka Menu Lengkap &amp; Tulis Ulasan Google Maps dalam 1 Scan</div>
+          <div class="tent-qr-wrap"><div id="tentQrSvg" style="width:196px;height:196px;"></div></div>
+          <div style="font-size:14px;font-weight:800;color:#181411;">★★★★★ Terima Kasih Sudah Berkunjung!</div>
+          <div style="font-size:12px;color:#6B635B;margin-top:4px;">Ulasan Anda sangat berarti bagi tim barista &amp; dapur kami.</div>
+          <div class="tent-steps">
+            <div><strong>1. Scan QR</strong><br/>Kamera HP</div>
+            <div><strong>2. Pilih Menu</strong><br/>Lihat harga</div>
+            <div><strong>3. Beri ★</strong><br/>10 detik di Maps</div>
+          </div>
+        </div>
+      `;
+
+      let qrBuilt = false;
+      function openTent(on) {
+        document.body.classList.toggle('show-tent', on);
+        if (on && !qrBuilt && typeof QRCodeStyling !== 'undefined') {
+          qrBuilt = true;
+          new QRCodeStyling({
+            width: 196, height: 196, type: 'svg', data: pageUrl, margin: 4,
+            dotsOptions: { type: 'rounded', color: '#181411' },
+            cornersSquareOptions: { type: 'extra-rounded', color: '#B84A24' },
+            cornersDotOptions: { type: 'dot', color: '#181411' },
+            backgroundOptions: { color: '#FAF8F5' }
+          }).append(document.getElementById('tentQrSvg'));
+        }
+      }
+      document.getElementById('btnOpenTent')?.addEventListener('click', () => openTent(true));
+      document.getElementById('btnBackDemo')?.addEventListener('click', () => openTent(false));
+      if (wantTent) openTent(true);
+    }
+
+    init().catch(() => {
+      document.getElementById('appRoot').innerHTML = '<div style="text-align:center;padding:48px;">Gagal memuat data cafe.</div>';
+    });
+  })();
+  </script>
+</body>
+</html>
