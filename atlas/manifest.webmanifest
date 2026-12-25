@@ -1,7 +1,7 @@
 {
   "name": "Atlas Cafe Malang Raya",
   "short_name": "Atlas Cafe",
-  "description": "Peta interaktif 4,093 cafe Malang Raya, menu asli, sentimen ulasan, rute 3-mode & analitik pasar.",
+  "description": "Peta interaktif 4,084 cafe Malang Raya, menu asli, sentimen ulasan, rute 3-mode & analitik pasar.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
