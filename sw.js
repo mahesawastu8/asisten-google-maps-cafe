@@ -1,4 +1,4 @@
-const VERSION = "202612260303";
+const VERSION = "202612270437";
 const SHELL = `shell-${VERSION}`;
 const PAGES = "pages";
 const MAX_PAGES = 60;
